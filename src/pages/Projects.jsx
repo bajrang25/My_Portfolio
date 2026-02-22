@@ -128,7 +128,7 @@ export default function Projects() {
                             <div className="relative group">
                                 <img
                                     src="/DI1.jpeg"
-                                    alt="Unit Converter"
+                                    alt="Digit Institute"
                                     className="h-48 w-full object-cover rounded-lg cursor-pointer"
                                 />
 
@@ -172,7 +172,7 @@ export default function Projects() {
 
                         {/* Tech Stack */}
                         <div className="flex flex-wrap gap-3 mb-6">
-                            {["React", "Spring Boot", "PostgreSQL", "JWT"].map(
+                            {["React", "HTML", "CSS"].map(
                                 (tech, index) => (
                                     <span
                                         key={index}
