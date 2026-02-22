@@ -1,8 +1,34 @@
 import { motion } from "framer-motion";
 import { FaPhoneAlt, FaGithub, FaLinkedin } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
+import emailjs from "@emailjs/browser";
+import { useRef } from "react";
 
 export default function Contact() {
+
+  const form = useRef();
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs.sendForm(
+      import.meta.env.VITE_EMAIL_SERVICE,
+      import.meta.env.VITE_EMAIL_TEMPLATE,
+      form.current,
+      import.meta.env.VITE_EMAIL_PUBLIC
+    )
+      .then(
+        () => {
+          alert("Message sent successfully 🚀");
+          form.current.reset();
+        },
+        (error) => {
+          console.log(error.text);
+          alert("Failed to send message ❌");
+        }
+      );
+  };
+
   return (
     <div
       id="contact"
@@ -10,7 +36,6 @@ export default function Contact() {
     >
       <div className="max-w-5xl w-full">
 
-        {/* CTA Heading */}
         {/* Section Title */}
         <motion.h2
           initial={{ opacity: 0, y: -30 }}
@@ -22,7 +47,7 @@ export default function Contact() {
           Contact Me
         </motion.h2>
 
-        {/* Strong CTA */}
+        {/* CTA */}
         <motion.h1
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -33,7 +58,6 @@ export default function Contact() {
           Let’s Build Something Together 🚀
         </motion.h1>
 
-        {/* Professional Line */}
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -55,22 +79,29 @@ export default function Contact() {
             viewport={{ once: true }}
             className="backdrop-blur-md bg-white/5 border border-white/10 rounded-2xl p-8 shadow-lg"
           >
-            <form className="space-y-6">
+            <form ref={form} onSubmit={sendEmail} className="space-y-6">
+
               <input
                 type="text"
+                name="from_name"
                 placeholder="Your Name"
+                required
                 className="w-full p-3 rounded-lg bg-black/40 border border-white/10 focus:outline-none focus:border-primary"
               />
 
               <input
                 type="email"
+                name="from_email"
                 placeholder="Your Email"
+                required
                 className="w-full p-3 rounded-lg bg-black/40 border border-white/10 focus:outline-none focus:border-primary"
               />
 
               <textarea
+                name="message"
                 rows="4"
                 placeholder="Your Message"
+                required
                 className="w-full p-3 rounded-lg bg-black/40 border border-white/10 focus:outline-none focus:border-primary"
               ></textarea>
 
@@ -80,6 +111,7 @@ export default function Contact() {
               >
                 Send Message
               </button>
+
             </form>
           </motion.div>
 
@@ -93,17 +125,16 @@ export default function Contact() {
           >
             <div className="space-y-6">
 
-              {/* Email */}
               <div className="flex items-center gap-4">
                 <MdEmail className="text-primary text-2xl" />
-                <span className="text-gray-300">
-                  <a href="mailto:bajrangkarbhari2500@gmail.com">
-                    bajrangkarbhari2500@gmail.com
-                  </a>
-                </span>
+                <a
+                  href="mailto:bajrangkarbhari2500@gmail.com"
+                  className="text-gray-300"
+                >
+                  bajrangkarbhari2500@gmail.com
+                </a>
               </div>
 
-              {/* Phone */}
               <div className="flex items-center gap-4">
                 <FaPhoneAlt className="text-primary text-xl" />
                 <span className="text-gray-300">
@@ -111,20 +142,20 @@ export default function Contact() {
                 </span>
               </div>
 
-              {/* LinkedIn */}
               <a
                 href="https://linkedin.com/in/karbhari-bajrang-98b720283"
                 target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 hover:text-primary transition"
               >
                 <FaLinkedin className="text-2xl" />
                 LinkedIn
               </a>
 
-              {/* GitHub */}
               <a
                 href="https://github.com/bajrang25"
                 target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 hover:text-primary transition"
               >
                 <FaGithub className="text-2xl" />
@@ -133,7 +164,6 @@ export default function Contact() {
 
             </div>
 
-            {/* Resume Button */}
             <a
               href="/Resume_26.pdf"
               download
