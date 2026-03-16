@@ -187,7 +187,7 @@ export default function Projects() {
                         {/* Buttons */}
                         <div className="flex gap-4">
                             <a
-                                href="https://bajrang25.github.io/Digit-Institute/"
+                                href="digitinstitute.bajrang.online"
                                 target="_blank"
                                 className="px-4 py-2 bg-primary rounded-lg hover:scale-105 transition"
                             >
